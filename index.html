@@ -1,0 +1,812 @@
+﻿<!doctype html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Auto Center - Mecânica automotiva completa. Revisão, freios, suspensão, injeção eletrônica e mais. Agende pelo WhatsApp!">
+    <title>Auto Center Pro - Mecânica Automotiva</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .font-heading {
+            font-family: 'Bebas Neue', sans-serif;
+        }
+
+        .font-body {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #0f0f0f 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .hero-bg::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(ellipse at 30% 50%, rgba(220,38,38,0.08) 0%, transparent 60%), radial-gradient(ellipse at 70% 20%, rgba(220,38,38,0.05) 0%, transparent 50%);
+                animation: driftBg 20s ease-in-out infinite alternate;
+            }
+
+        @keyframes driftBg {
+            0% {
+                transform: translate(0,0) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(3%,2%) rotate(2deg);
+            }
+        }
+
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .service-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            }
+
+        .gallery-item {
+            transition: transform 0.4s ease;
+            overflow: hidden;
+        }
+
+            .gallery-item:hover {
+                transform: scale(1.03);
+            }
+
+            .gallery-item .gallery-overlay {
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .gallery-item:hover .gallery-overlay {
+                opacity: 1;
+            }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            animation: pulseWa 2s ease-in-out infinite;
+        }
+
+        @keyframes pulseWa {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+            .fade-in.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        .nav-link {
+            position: relative;
+        }
+
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: -2px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: #dc2626;
+                transition: width 0.3s ease;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+        .stripe-accent {
+            background: repeating-linear-gradient( -45deg, transparent, transparent 10px, rgba(220,38,38,0.06) 10px, rgba(220,38,38,0.06) 20px );
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .contact-form input:focus,
+            .contact-form textarea:focus,
+            .contact-form select:focus {
+                border-color: #dc2626;
+                box-shadow: 0 0 0 3px rgba(220,38,38,0.15);
+            }
+
+        .page-tab {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+            .page-tab.active {
+                border-bottom-color: #dc2626;
+            }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 90px;
+            right: 24px;
+            z-index: 1000;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+            .toast-msg.show {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 4px;
+        }
+    </style>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full font-body" style="background:#0f0f0f; color:#e5e5e5;">
+    <div id="app-wrapper" class="w-full h-full overflow-auto">
+        <!-- Navigation -->
+        <nav id="main-nav" style="background:rgba(15,15,15,0.95); backdrop-filter:blur(12px); border-bottom:1px solid rgba(220,38,38,0.15);" class="fixed top-0 left-0 w-full z-50">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div style="background:#dc2626;" class="w-10 h-10 rounded-lg flex items-center justify-center">
+                        <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                        </svg>
+                    </div><span id="nav-brand" class="font-heading text-2xl tracking-wider" style="color:#ffffff;">AUTO CENTER PRO</span>
+                </div><!-- Desktop tabs -->
+                <div class="hidden md:flex items-center gap-6">
+                    <button class="page-tab active text-sm font-semibold uppercase tracking-wide py-2" style="color:#e5e5e5;" data-page="home" onclick="switchPage('home')">Início</button> <button class="page-tab text-sm font-semibold uppercase tracking-wide py-2" style="color:#999;" data-page="services" onclick="switchPage('services')">Serviços</button> <button class="page-tab text-sm font-semibold uppercase tracking-wide py-2" style="color:#999;" data-page="gallery" onclick="switchPage('gallery')">Galeria</button> <button class="page-tab text-sm font-semibold uppercase tracking-wide py-2" style="color:#999;" data-page="contact" onclick="switchPage('contact')">Contato</button> <button class="page-tab text-sm font-semibold uppercase tracking-wide py-2" style="color:#999;" data-page="about" onclick="switchPage('about')">Sobre</button>
+                </div><!-- Mobile menu toggle --> <button id="mobile-menu-btn" class="md:hidden p-2" onclick="toggleMobileMenu()" aria-label="Menu"> <i data-lucide="menu" style="color:#e5e5e5; width:24px; height:24px;"></i> </button>
+            </div><!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 flex flex-col gap-2">
+                <button class="text-left py-2 text-sm font-semibold uppercase tracking-wide" style="color:#e5e5e5;" onclick="switchPage('home');toggleMobileMenu()">Início</button> <button class="text-left py-2 text-sm font-semibold uppercase tracking-wide" style="color:#999;" onclick="switchPage('services');toggleMobileMenu()">Serviços</button> <button class="text-left py-2 text-sm font-semibold uppercase tracking-wide" style="color:#999;" onclick="switchPage('gallery');toggleMobileMenu()">Galeria</button> <button class="text-left py-2 text-sm font-semibold uppercase tracking-wide" style="color:#999;" onclick="switchPage('contact');toggleMobileMenu()">Contato</button> <button class="text-left py-2 text-sm font-semibold uppercase tracking-wide" style="color:#999;" onclick="switchPage('about');toggleMobileMenu()">Sobre</button>
+            </div>
+        </nav><!-- ===== PAGE: HOME ===== -->
+        <section id="page-home" class="page-section" style="display:block;">
+            <!-- Hero -->
+            <header class="hero-bg relative" style="padding-top:80px;">
+                <div class="relative z-10 max-w-6xl mx-auto px-4 py-20 md:py-32 text-center">
+                    <p class="uppercase tracking-[0.3em] text-sm font-semibold mb-4" style="color:#dc2626;">Mecânica Automotiva Completa</p>
+                    <h1 id="hero-title" class="font-heading text-5xl md:text-7xl lg:text-8xl leading-none mb-4" style="color:#ffffff;">AUTO CENTER PRO</h1>
+                    <p id="hero-slogan" class="text-lg md:text-xl mb-10 max-w-xl mx-auto" style="color:#999;">Seu carro em boas mãos — qualidade, confiança e preço justo desde 2010.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <a id="hero-wa-btn" href="https://wa.me/5511999999999?text=Olá! Gostaria de agendar um serviço." target="_blank" rel="noopener noreferrer" style="background:#dc2626;" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg text-white font-bold text-lg hover:brightness-110 transition"> <i data-lucide="message-circle" style="width:22px;height:22px;"></i> Agendar pelo WhatsApp </a> <button onclick="switchPage('services')" style="border:2px solid rgba(220,38,38,0.5); color:#e5e5e5;" class="px-8 py-4 rounded-lg font-bold text-lg hover:border-red-500 transition"> Ver Serviços </button>
+                    </div>
+                </div><!-- Decorative bottom stripe -->
+                <div style="height:4px; background: linear-gradient(90deg, transparent, #dc2626, transparent);"></div>
+            </header><!-- Quick Services Preview -->
+            <div class="stripe-accent py-16 md:py-24">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center mb-12 fade-in">
+                        <p class="uppercase tracking-[0.2em] text-xs font-semibold mb-2" style="color:#dc2626;">O que fazemos</p>
+                        <h2 class="font-heading text-4xl md:text-5xl" style="color:#fff;">Nossos Serviços</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="service-card fade-in rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:rgba(220,38,38,0.15);">
+                                <i data-lucide="settings" style="color:#dc2626; width:24px; height:24px;"></i>
+                            </div>
+                            <h3 class="font-heading text-xl mb-2" style="color:#fff;">Revisão Completa</h3>
+                            <p class="text-sm" style="color:#888;">Check-up completo com diagnóstico eletrônico e relatório detalhado.</p>
+                        </div>
+                        <div class="service-card fade-in rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:rgba(220,38,38,0.15);">
+                                <i data-lucide="disc" style="color:#dc2626; width:24px; height:24px;"></i>
+                            </div>
+                            <h3 class="font-heading text-xl mb-2" style="color:#fff;">Freios e Suspensão</h3>
+                            <p class="text-sm" style="color:#888;">Troca de pastilhas, discos, amortecedores e alinhamento.</p>
+                        </div>
+                        <div class="service-card fade-in rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:rgba(220,38,38,0.15);">
+                                <i data-lucide="zap" style="color:#dc2626; width:24px; height:24px;"></i>
+                            </div>
+                            <h3 class="font-heading text-xl mb-2" style="color:#fff;">Injeção Eletrônica</h3>
+                            <p class="text-sm" style="color:#888;">Limpeza de bicos, scanner automotivo e manutenção preventiva.</p>
+                        </div>
+                        <div class="service-card fade-in rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:rgba(220,38,38,0.15);">
+                                <i data-lucide="thermometer" style="color:#dc2626; width:24px; height:24px;"></i>
+                            </div>
+                            <h3 class="font-heading text-xl mb-2" style="color:#fff;">Ar Condicionado</h3>
+                            <p class="text-sm" style="color:#888;">Higienização, recarga de gás e manutenção do sistema.</p>
+                        </div>
+                        <div class="service-card fade-in rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:rgba(220,38,38,0.15);">
+                                <i data-lucide="droplets" style="color:#dc2626; width:24px; height:24px;"></i>
+                            </div>
+                            <h3 class="font-heading text-xl mb-2" style="color:#fff;">Troca de Óleo</h3>
+                            <p class="text-sm" style="color:#888;">Óleos de alta performance com filtros originais.</p>
+                        </div>
+                        <div class="service-card fade-in rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="w-12 h-12 rounded-lg flex items-center justify-center mb-4" style="background:rgba(220,38,38,0.15);">
+                                <i data-lucide="battery-charging" style="color:#dc2626; width:24px; height:24px;"></i>
+                            </div>
+                            <h3 class="font-heading text-xl mb-2" style="color:#fff;">Parte Elétrica</h3>
+                            <p class="text-sm" style="color:#888;">Bateria, alternador, motor de arranque e instalações.</p>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- Hours & Location -->
+            <div class="py-16 md:py-24" style="background:#111;">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Hours -->
+                        <div class="fade-in rounded-xl p-8" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(220,38,38,0.15);">
+                                    <i data-lucide="clock" style="color:#dc2626; width:20px; height:20px;"></i>
+                                </div>
+                                <h2 class="font-heading text-2xl" style="color:#fff;">Horário de Funcionamento</h2>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between py-3" style="border-bottom:1px solid #252525;">
+                                    <span style="color:#ccc;">Segunda a Sexta</span> <span id="hours-weekday" class="font-semibold" style="color:#dc2626;">08:00 - 18:00</span>
+                                </div>
+                                <div class="flex justify-between py-3" style="border-bottom:1px solid #252525;">
+                                    <span style="color:#ccc;">Sábado</span> <span id="hours-saturday" class="font-semibold" style="color:#dc2626;">08:00 - 13:00</span>
+                                </div>
+                                <div class="flex justify-between py-3">
+                                    <span style="color:#ccc;">Domingo e Feriados</span> <span class="font-semibold" style="color:#666;">Fechado</span>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex items-start gap-2 p-4 rounded-lg" style="background:rgba(220,38,38,0.08);">
+                                <i data-lucide="info" style="color:#dc2626; width:18px; height:18px; flex-shrink:0; margin-top:2px;"></i>
+                                <p class="text-sm" style="color:#bbb;">Atendemos com hora marcada. Agende pelo WhatsApp para garantir prioridade!</p>
+                            </div>
+                        </div><!-- Map -->
+                        <div class="fade-in rounded-xl overflow-hidden" style="border:1px solid #252525;">
+                            <div class="p-4" style="background:#1a1a1a;">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <i data-lucide="map-pin" style="color:#dc2626; width:18px; height:18px;"></i>
+                                    <h3 class="font-heading text-xl" style="color:#fff;">Nossa Localização</h3>
+                                </div>
+                                <p id="address-display" class="text-sm" style="color:#888;">Av. Brasil, 1500 - Centro, São Paulo - SP</p>
+                            </div><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1975870299076!2d-46.63611768502157!3d-23.55051998468041!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" width="100%" height="280" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização do Auto Center"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- ===== PAGE: SERVICES ===== -->
+        <section id="page-services" class="page-section" style="display:none; padding-top:80px;">
+            <div class="max-w-6xl mx-auto px-4 py-16">
+                <div class="text-center mb-12 fade-in">
+                    <p class="uppercase tracking-[0.2em] text-xs font-semibold mb-2" style="color:#dc2626;">Catálogo Completo</p>
+                    <h1 class="font-heading text-4xl md:text-5xl" style="color:#fff;">Todos os Serviços</h1>
+                    <p class="mt-3 max-w-lg mx-auto" style="color:#888;">Trabalhamos com todas as marcas e modelos. Peças originais e garantia de serviço.</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="fade-in rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(220,38,38,0.15);">
+                            <i data-lucide="settings" style="color:#dc2626; width:28px; height:28px;"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl mb-1" style="color:#fff;">Revisão Completa</h3>
+                            <p class="text-sm" style="color:#888;">Diagnóstico computadorizado, verificação de 50+ itens, fluidos, filtros, correias e análise geral do veículo.</p>
+                        </div><span class="text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap" style="background:rgba(220,38,38,0.12); color:#dc2626;">A partir de R$ 150</span>
+                    </div>
+                    <div class="fade-in rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(220,38,38,0.15);">
+                            <i data-lucide="disc" style="color:#dc2626; width:28px; height:28px;"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl mb-1" style="color:#fff;">Freios e Suspensão</h3>
+                            <p class="text-sm" style="color:#888;">Troca de pastilhas e discos, amortecedores, molas, bandejas, pivôs, terminais e alinhamento/balanceamento.</p>
+                        </div><span class="text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap" style="background:rgba(220,38,38,0.12); color:#dc2626;">A partir de R$ 200</span>
+                    </div>
+                    <div class="fade-in rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(220,38,38,0.15);">
+                            <i data-lucide="zap" style="color:#dc2626; width:28px; height:28px;"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl mb-1" style="color:#fff;">Injeção Eletrônica</h3>
+                            <p class="text-sm" style="color:#888;">Scanner automotivo, limpeza de bicos injetores, corpo de borboleta, sensores e atuadores.</p>
+                        </div><span class="text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap" style="background:rgba(220,38,38,0.12); color:#dc2626;">A partir de R$ 180</span>
+                    </div>
+                    <div class="fade-in rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(220,38,38,0.15);">
+                            <i data-lucide="thermometer" style="color:#dc2626; width:28px; height:28px;"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl mb-1" style="color:#fff;">Ar Condicionado Automotivo</h3>
+                            <p class="text-sm" style="color:#888;">Higienização, recarga de gás R134a, troca de filtro de cabine, verificação de compressor e vedação.</p>
+                        </div><span class="text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap" style="background:rgba(220,38,38,0.12); color:#dc2626;">A partir de R$ 120</span>
+                    </div>
+                    <div class="fade-in rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(220,38,38,0.15);">
+                            <i data-lucide="droplets" style="color:#dc2626; width:28px; height:28px;"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl mb-1" style="color:#fff;">Troca de Óleo e Filtros</h3>
+                            <p class="text-sm" style="color:#888;">Óleos sintéticos e semissintéticos das melhores marcas. Filtro de óleo, combustível e ar inclusos.</p>
+                        </div><span class="text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap" style="background:rgba(220,38,38,0.12); color:#dc2626;">A partir de R$ 90</span>
+                    </div>
+                    <div class="fade-in rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(220,38,38,0.15);">
+                            <i data-lucide="battery-charging" style="color:#dc2626; width:28px; height:28px;"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl mb-1" style="color:#fff;">Parte Elétrica</h3>
+                            <p class="text-sm" style="color:#888;">Bateria, alternador, motor de arranque, chicotes, faróis, instalação de acessórios e diagnóstico elétrico.</p>
+                        </div><span class="text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap" style="background:rgba(220,38,38,0.12); color:#dc2626;">Consulte</span>
+                    </div>
+                    <div class="fade-in rounded-xl p-6 flex flex-col md:flex-row md:items-center gap-4" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(220,38,38,0.15);">
+                            <i data-lucide="gauge" style="color:#dc2626; width:28px; height:28px;"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-heading text-xl mb-1" style="color:#fff;">Motor e Câmbio</h3>
+                            <p class="text-sm" style="color:#888;">Retífica, junta do cabeçote, correia dentada, embreagem, câmbio manual e automático.</p>
+                        </div><span class="text-sm font-semibold px-4 py-2 rounded-full whitespace-nowrap" style="background:rgba(220,38,38,0.12); color:#dc2626;">Consulte</span>
+                    </div>
+                </div>
+                <div class="text-center mt-12 fade-in">
+                    <a id="services-wa-btn" href="https://wa.me/5511999999999?text=Olá! Gostaria de um orçamento." target="_blank" rel="noopener noreferrer" style="background:#dc2626;" class="inline-flex items-center gap-2 px-8 py-4 rounded-lg text-white font-bold text-lg hover:brightness-110 transition"> <i data-lucide="message-circle" style="width:22px;height:22px;"></i> Solicitar Orçamento </a>
+                </div>
+            </div>
+        </section><!-- ===== PAGE: GALLERY ===== -->
+        <section id="page-gallery" class="page-section" style="display:none; padding-top:80px;">
+            <div class="max-w-6xl mx-auto px-4 py-16">
+                <div class="text-center mb-12 fade-in">
+                    <p class="uppercase tracking-[0.2em] text-xs font-semibold mb-2" style="color:#dc2626;">Nosso Trabalho</p>
+                    <h1 class="font-heading text-4xl md:text-5xl" style="color:#fff;">Galeria</h1>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="gallery-item fade-in rounded-xl relative cursor-pointer" style="background:#1a1a1a; aspect-ratio:4/3;">
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-6" style="background: linear-gradient(135deg, #1a1a2e, #0f0f0f);">
+                            <svg width="48" height="48" viewbox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                            </svg><span class="font-heading text-lg" style="color:#fff;">Revisão Motor V8</span> <span class="text-xs" style="color:#888;">Manutenção completa</span>
+                        </div>
+                        <div class="gallery-overlay absolute inset-0 rounded-xl flex items-center justify-center" style="background:rgba(220,38,38,0.2);">
+                            <i data-lucide="zoom-in" style="color:white; width:32px; height:32px;"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in rounded-xl relative cursor-pointer" style="background:#1a1a1a; aspect-ratio:4/3;">
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-6" style="background: linear-gradient(135deg, #1e1e1e, #121212);">
+                            <svg width="48" height="48" viewbox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg><span class="font-heading text-lg" style="color:#fff;">Troca de Freios</span> <span class="text-xs" style="color:#888;">Discos e pastilhas</span>
+                        </div>
+                        <div class="gallery-overlay absolute inset-0 rounded-xl flex items-center justify-center" style="background:rgba(220,38,38,0.2);">
+                            <i data-lucide="zoom-in" style="color:white; width:32px; height:32px;"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in rounded-xl relative cursor-pointer" style="background:#1a1a1a; aspect-ratio:4/3;">
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-6" style="background: linear-gradient(135deg, #1a1a2e, #151515);">
+                            <svg width="48" height="48" viewbox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                            </svg><span class="font-heading text-lg" style="color:#fff;">Elétrica Completa</span> <span class="text-xs" style="color:#888;">Diagnóstico eletrônico</span>
+                        </div>
+                        <div class="gallery-overlay absolute inset-0 rounded-xl flex items-center justify-center" style="background:rgba(220,38,38,0.2);">
+                            <i data-lucide="zoom-in" style="color:white; width:32px; height:32px;"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in rounded-xl relative cursor-pointer" style="background:#1a1a1a; aspect-ratio:4/3;">
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-6" style="background: linear-gradient(135deg, #121218, #1a1a1a);">
+                            <svg width="48" height="48" viewbox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5">
+                                <path d="M12 3v18M3 12h18" />
+                                <circle cx="12" cy="12" r="9" />
+                            </svg><span class="font-heading text-lg" style="color:#fff;">Alinhamento</span> <span class="text-xs" style="color:#888;">Geometria computadorizada</span>
+                        </div>
+                        <div class="gallery-overlay absolute inset-0 rounded-xl flex items-center justify-center" style="background:rgba(220,38,38,0.2);">
+                            <i data-lucide="zoom-in" style="color:white; width:32px; height:32px;"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in rounded-xl relative cursor-pointer" style="background:#1a1a1a; aspect-ratio:4/3;">
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-6" style="background: linear-gradient(135deg, #1a1520, #0f0f0f);">
+                            <svg width="48" height="48" viewbox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5">
+                                <rect x="2" y="6" width="20" height="12" rx="2" />
+                                <path d="M22 10h-2" />
+                                <path d="M6 12h4" />
+                            </svg><span class="font-heading text-lg" style="color:#fff;">Bateria e Carga</span> <span class="text-xs" style="color:#888;">Instalação profissional</span>
+                        </div>
+                        <div class="gallery-overlay absolute inset-0 rounded-xl flex items-center justify-center" style="background:rgba(220,38,38,0.2);">
+                            <i data-lucide="zoom-in" style="color:white; width:32px; height:32px;"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item fade-in rounded-xl relative cursor-pointer" style="background:#1a1a1a; aspect-ratio:4/3;">
+                        <div class="w-full h-full flex flex-col items-center justify-center gap-3 p-6" style="background: linear-gradient(135deg, #1a1a1a, #0f1015);">
+                            <svg width="48" height="48" viewbox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="1.5">
+                                <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+                            </svg><span class="font-heading text-lg" style="color:#fff;">Ar Condicionado</span> <span class="text-xs" style="color:#888;">Recarga e manutenção</span>
+                        </div>
+                        <div class="gallery-overlay absolute inset-0 rounded-xl flex items-center justify-center" style="background:rgba(220,38,38,0.2);">
+                            <i data-lucide="zoom-in" style="color:white; width:32px; height:32px;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- ===== PAGE: CONTACT ===== -->
+        <section id="page-contact" class="page-section" style="display:none; padding-top:80px;">
+            <div class="max-w-4xl mx-auto px-4 py-16">
+                <div class="text-center mb-12 fade-in">
+                    <p class="uppercase tracking-[0.2em] text-xs font-semibold mb-2" style="color:#dc2626;">Fale Conosco</p>
+                    <h1 class="font-heading text-4xl md:text-5xl" style="color:#fff;">Contato</h1>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Contact Form -->
+                    <div class="fade-in">
+                        <form id="contact-form" class="contact-form space-y-4" onsubmit="handleContactSubmit(event)">
+                            <div>
+                                <label for="contact-name" class="block text-sm font-semibold mb-1" style="color:#ccc;">Nome *</label> <input type="text" id="contact-name" required placeholder="Seu nome" class="w-full px-4 py-3 rounded-lg text-sm outline-none" style="background:#1a1a1a; border:1px solid #333; color:#e5e5e5;">
+                            </div>
+                            <div>
+                                <label for="contact-phone" class="block text-sm font-semibold mb-1" style="color:#ccc;">Telefone *</label> <input type="tel" id="contact-phone" required placeholder="(11) 99999-9999" class="w-full px-4 py-3 rounded-lg text-sm outline-none" style="background:#1a1a1a; border:1px solid #333; color:#e5e5e5;">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-sm font-semibold mb-1" style="color:#ccc;">E-mail</label> <input type="email" id="contact-email" placeholder="seu@email.com" class="w-full px-4 py-3 rounded-lg text-sm outline-none" style="background:#1a1a1a; border:1px solid #333; color:#e5e5e5;">
+                            </div>
+                            <div>
+                                <label for="contact-service" class="block text-sm font-semibold mb-1" style="color:#ccc;">Serviço de interesse</label> <select id="contact-service" class="w-full px-4 py-3 rounded-lg text-sm outline-none" style="background:#1a1a1a; border:1px solid #333; color:#e5e5e5;"> <option value="">Selecione...</option> <option>Revisão Completa</option> <option>Freios e Suspensão</option> <option>Injeção Eletrônica</option> <option>Ar Condicionado</option> <option>Troca de Óleo</option> <option>Parte Elétrica</option> <option>Motor e Câmbio</option> <option>Outro</option> </select>
+                            </div>
+                            <div>
+                                <label for="contact-msg" class="block text-sm font-semibold mb-1" style="color:#ccc;">Mensagem</label> <textarea id="contact-msg" rows="4" placeholder="Descreva o problema ou serviço desejado..." class="w-full px-4 py-3 rounded-lg text-sm outline-none resize-none" style="background:#1a1a1a; border:1px solid #333; color:#e5e5e5;"></textarea>
+                            </div><button type="submit" id="contact-submit-btn" style="background:#dc2626;" class="w-full py-3 rounded-lg text-white font-bold text-base hover:brightness-110 transition flex items-center justify-center gap-2"> <i data-lucide="send" style="width:18px;height:18px;"></i> Enviar Mensagem </button>
+                            <div id="form-success" class="hidden text-center p-4 rounded-lg" style="background:rgba(34,197,94,0.1); color:#22c55e;">
+                                <p class="font-semibold">✓ Mensagem enviada com sucesso!</p>
+                                <p class="text-sm mt-1">Entraremos em contato em breve.</p>
+                            </div>
+                        </form>
+                    </div><!-- Contact Info -->
+                    <div class="fade-in space-y-4">
+                        <div class="rounded-xl p-5" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(220,38,38,0.15);">
+                                    <i data-lucide="phone" style="color:#dc2626; width:20px; height:20px;"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs" style="color:#888;">Telefone</p>
+                                    <p class="font-semibold" style="color:#fff;">(11) 3456-7890</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl p-5" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(34,197,94,0.15);">
+                                    <i data-lucide="message-circle" style="color:#22c55e; width:20px; height:20px;"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs" style="color:#888;">WhatsApp</p>
+                                    <p class="font-semibold" style="color:#fff;">(11) 99999-9999</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl p-5" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(220,38,38,0.15);">
+                                    <i data-lucide="mail" style="color:#dc2626; width:20px; height:20px;"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs" style="color:#888;">E-mail</p>
+                                    <p class="font-semibold" style="color:#fff;">contato@autocenterpro.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rounded-xl p-5" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(220,38,38,0.15);">
+                                    <i data-lucide="map-pin" style="color:#dc2626; width:20px; height:20px;"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs" style="color:#888;">Endereço</p>
+                                    <p id="contact-address" class="font-semibold" style="color:#fff;">Av. Brasil, 1500 - Centro, São Paulo - SP</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- ===== PAGE: ABOUT ===== -->
+        <section id="page-about" class="page-section" style="display:none; padding-top:80px;">
+            <div class="max-w-4xl mx-auto px-4 py-16">
+                <div class="text-center mb-12 fade-in">
+                    <p class="uppercase tracking-[0.2em] text-xs font-semibold mb-2" style="color:#dc2626;">Quem Somos</p>
+                    <h1 class="font-heading text-4xl md:text-5xl" style="color:#fff;">Sobre Nós</h1>
+                </div>
+                <div class="fade-in rounded-xl p-8 mb-8" style="background:#1a1a1a; border:1px solid #252525;">
+                    <p class="text-base leading-relaxed mb-4" style="color:#ccc;">Há mais de <strong style="color:#dc2626;">14 anos</strong> no mercado, o <strong style="color:#fff;">Auto Center Pro</strong> é referência em mecânica automotiva na região. Nossa equipe de profissionais especializados trabalha com dedicação para manter seu veículo sempre em perfeito estado.</p>
+                    <p class="text-base leading-relaxed mb-4" style="color:#ccc;">Utilizamos equipamentos de última geração, peças de qualidade comprovada e seguimos os mais altos padrões técnicos do mercado automotivo.</p>
+                    <p class="text-base leading-relaxed" style="color:#ccc;">Nosso compromisso é com a <strong style="color:#fff;">transparência</strong>, <strong style="color:#fff;">qualidade</strong> e <strong style="color:#fff;">satisfação do cliente</strong>. Cada serviço é realizado com atenção aos detalhes e garantia de procedência.</p>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-4 fade-in">
+                    <div class="text-center rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="font-heading text-4xl mb-1" style="color:#dc2626;">
+                            14+
+                        </div>
+                        <p class="text-sm" style="color:#888;">Anos de experiência</p>
+                    </div>
+                    <div class="text-center rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="font-heading text-4xl mb-1" style="color:#dc2626;">
+                            5000+
+                        </div>
+                        <p class="text-sm" style="color:#888;">Clientes atendidos</p>
+                    </div>
+                    <div class="text-center rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                        <div class="font-heading text-4xl mb-1" style="color:#dc2626;">
+                            100%
+                        </div>
+                        <p class="text-sm" style="color:#888;">Garantia de serviço</p>
+                    </div>
+                </div><!-- Plans section -->
+                <div class="mt-16 fade-in">
+                    <div class="text-center mb-8">
+                        <p class="uppercase tracking-[0.2em] text-xs font-semibold mb-2" style="color:#dc2626;">Para Empresas</p>
+                        <h2 class="font-heading text-3xl" style="color:#fff;">Planos de Manutenção</h2>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="rounded-xl p-6" style="background:#1a1a1a; border:1px solid #252525;">
+                            <div class="flex items-center gap-2 mb-4">
+                                <i data-lucide="shield" style="color:#dc2626; width:24px; height:24px;"></i>
+                                <h3 class="font-heading text-xl" style="color:#fff;">Plano Básico</h3>
+                            </div>
+                            <ul class="space-y-2 text-sm" style="color:#ccc;">
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> 1 Página (Landing Page)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Botão WhatsApp direto</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Galeria simples de fotos</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Horário de funcionamento</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Mapa do Google</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Site Responsivo</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Hospedagem incluída</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Suporte básico</li>
+                            </ul>
+                        </div>
+                        <div class="rounded-xl p-6 relative" style="background:#1a1a1a; border:2px solid #dc2626;">
+                            <div class="absolute -top-3 right-4 px-3 py-1 rounded-full text-xs font-bold" style="background:#dc2626; color:white;">
+                                RECOMENDADO
+                            </div>
+                            <div class="flex items-center gap-2 mb-4">
+                                <i data-lucide="shield-check" style="color:#dc2626; width:24px; height:24px;"></i>
+                                <h3 class="font-heading text-xl" style="color:#fff;">Plano Profissional</h3>
+                            </div>
+                            <ul class="space-y-2 text-sm" style="color:#ccc;">
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Até 5 Páginas</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Página de serviços separada</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> SEO Básico (aparecer no Google)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Formulário de contato</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Melhor organização visual</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Ajustes mensais incluídos</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check" style="color:#22c55e; width:16px; height:16px;"></i> Tudo do plano básico</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section><!-- Footer -->
+        <footer style="background:#0a0a0a; border-top:1px solid #1a1a1a;" class="py-8">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <p id="footer-brand" class="font-heading text-xl tracking-wider mb-2" style="color:#fff;">AUTO CENTER PRO</p>
+                <p class="text-sm" style="color:#666;">© 2024 Todos os direitos reservados.</p>
+            </div>
+        </footer><!-- WhatsApp Float --> <a id="wa-float" href="https://wa.me/5511999999999?text=Olá! Vim pelo site e gostaria de mais informações." target="_blank" rel="noopener noreferrer" class="whatsapp-float w-14 h-14 rounded-full flex items-center justify-center shadow-lg" style="background:#25D366;" aria-label="WhatsApp">
+            <svg width="28" height="28" viewbox="0 0 24 24" fill="white">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+        </a> <!-- Toast message -->
+        <div id="toast" class="toast-msg rounded-lg" style="background:#1a1a1a; border:1px solid #252525; color:#e5e5e5;"></div>
+    </div>
+    <script>
+    // --- Config & SDK ---
+    const defaultConfig = {
+      business_name: 'AUTO CENTER PRO',
+      business_slogan: 'Seu carro em boas mãos — qualidade, confiança e preço justo desde 2010.',
+      whatsapp_number: '5511999999999',
+      address_text: 'Av. Brasil, 1500 - Centro, São Paulo - SP',
+      hours_weekday: '08:00 - 18:00',
+      hours_saturday: '08:00 - 13:00',
+      background_color: '#0f0f0f',
+      surface_color: '#1a1a1a',
+      text_color: '#e5e5e5',
+      accent_color: '#dc2626',
+      secondary_action_color: '#22c55e',
+      font_family: 'DM Sans',
+      font_size: 16
+    };
+
+    function updateWaLinks(num) {
+      const links = ['hero-wa-btn','services-wa-btn','wa-float'];
+      links.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const text = encodeURIComponent(id === 'services-wa-btn' ? 'Olá! Gostaria de um orçamento.' : 'Olá! Vim pelo site e gostaria de mais informações.');
+          el.href = `https://wa.me/${num}?text=${text}`;
+        }
+      });
+    }
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      // Text content
+      const navBrand = document.getElementById('nav-brand');
+      const heroTitle = document.getElementById('hero-title');
+      const heroSlogan = document.getElementById('hero-slogan');
+      const footerBrand = document.getElementById('footer-brand');
+      const hoursWeekday = document.getElementById('hours-weekday');
+      const hoursSaturday = document.getElementById('hours-saturday');
+      const addressDisplay = document.getElementById('address-display');
+      const contactAddress = document.getElementById('contact-address');
+
+      if (navBrand) navBrand.textContent = c.business_name;
+      if (heroTitle) heroTitle.textContent = c.business_name;
+      if (heroSlogan) heroSlogan.textContent = c.business_slogan;
+      if (footerBrand) footerBrand.textContent = c.business_name;
+      if (hoursWeekday) hoursWeekday.textContent = c.hours_weekday;
+      if (hoursSaturday) hoursSaturday.textContent = c.hours_saturday;
+      if (addressDisplay) addressDisplay.textContent = c.address_text;
+      if (contactAddress) contactAddress.textContent = c.address_text;
+
+      updateWaLinks(c.whatsapp_number);
+
+      // Colors
+      const bg = c.background_color;
+      const surface = c.surface_color;
+      const text = c.text_color;
+      const accent = c.accent_color;
+      const secondary = c.secondary_action_color;
+
+      document.body.style.background = bg;
+      document.body.style.color = text;
+
+      document.querySelectorAll('.service-card, [style*="background:#1a1a1a"]').forEach(el => {
+        if (el.style.background && el.style.background.includes('#1a1a1a')) el.style.background = surface;
+        if (el.style.backgroundColor === 'rgb(26, 26, 26)') el.style.backgroundColor = surface;
+      });
+
+      // Font
+      const fontStack = `${c.font_family}, DM Sans, sans-serif`;
+      document.body.style.fontFamily = fontStack;
+
+      // Font size
+      const base = c.font_size;
+      document.body.style.fontSize = `${base}px`;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => { applyConfig(config); },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }},
+            { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }},
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }},
+            { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); }},
+            { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); }}
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['business_name', config.business_name || defaultConfig.business_name],
+          ['business_slogan', config.business_slogan || defaultConfig.business_slogan],
+          ['whatsapp_number', config.whatsapp_number || defaultConfig.whatsapp_number],
+          ['address_text', config.address_text || defaultConfig.address_text],
+          ['hours_weekday', config.hours_weekday || defaultConfig.hours_weekday],
+          ['hours_saturday', config.hours_saturday || defaultConfig.hours_saturday]
+        ])
+      });
+    }
+
+    // --- Page Navigation ---
+    function switchPage(page) {
+      document.querySelectorAll('.page-section').forEach(s => s.style.display = 'none');
+      const target = document.getElementById('page-' + page);
+      if (target) target.style.display = 'block';
+
+      document.querySelectorAll('.page-tab').forEach(t => {
+        t.classList.remove('active');
+        t.style.color = '#999';
+        if (t.dataset.page === page) {
+          t.classList.add('active');
+          t.style.color = '#e5e5e5';
+        }
+      });
+
+      document.getElementById('app-wrapper').scrollTo({ top: 0, behavior: 'smooth' });
+      initFadeObserver();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // --- Contact Form ---
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('contact-submit-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="animate-pulse">Enviando...</span>';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" style="width:18px;height:18px;"></i> Enviar Mensagem';
+        document.getElementById('form-success').classList.remove('hidden');
+        document.getElementById('contact-form').reset();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 4000);
+      }, 1500);
+    }
+
+    // --- Fade In Observer ---
+    function initFadeObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
+    }
+
+    // --- Init ---
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+      initFadeObserver();
+    });
+    </script>
+    <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e49276e827bc4da',t:'MTc3NDg5NTA5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body>
+</html>
